@@ -1,0 +1,473 @@
+:root {
+  --crema-fondo: #faf6f0;
+  --pergamino-suave: #f3ece1;
+  --tarjeta-papel: #fffdf9;
+  --tinta-espresso: #2c1810;
+  --tinta-canela: #6b4c3b;
+  --borde-carta: #dfd2c1;
+  --caramelo: #b45309;
+  --caramelo-oscuro: #92400e;
+  --caramelo-claro: #fef3c7;
+  --oliva: #3f6212;
+  --oliva-claro: #ecfccb;
+  --granate: #b91c1c;
+  --granate-claro: #fee2e2;
+  --sombra-papel: 0 10px 26px -10px rgba(44, 24, 16, 0.12);
+  --radio: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background-color: var(--crema-fondo);
+  background-image: radial-gradient(rgba(180, 83, 9, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--tinta-espresso);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+.marco-general {
+  width: min(94%, 1320px);
+  margin-inline: auto;
+  padding: 24px 0 64px;
+}
+
+/* Encabezado Editorial tipo Cafetería */
+.encabezado-cafe {
+  background: var(--tarjeta-papel);
+  border: 1px solid var(--borde-carta);
+  border-top: 5px solid var(--caramelo);
+  border-radius: var(--radio);
+  padding: 22px 26px;
+  box-shadow: var(--sombra-papel);
+  margin-bottom: 20px;
+}
+
+.encabezado-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--borde-carta);
+}
+
+.sello-cafe {
+  display: inline-block;
+  font-family: system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oliva);
+  background: var(--oliva-claro);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.titulo-cafe {
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 700;
+  color: var(--tinta-espresso);
+  letter-spacing: -0.01em;
+}
+
+.subtitulo-cafe {
+  font-family: system-ui, sans-serif;
+  font-size: 0.88rem;
+  color: var(--tinta-canela);
+}
+
+/* Barra de Pestañas Horizontales */
+.barra-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  font-family: system-ui, sans-serif;
+}
+
+.pestana {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--borde-carta);
+  background: var(--pergamino-suave);
+  color: var(--tinta-canela);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.pestana:hover {
+  border-color: var(--caramelo);
+  color: var(--tinta-espresso);
+}
+
+.pestana.activa {
+  background: var(--tinta-espresso);
+  color: #fffdf9;
+  border-color: var(--tinta-espresso);
+}
+
+.pestana.caja.activa {
+  background: var(--oliva);
+  border-color: var(--oliva);
+  color: #ffffff;
+}
+
+.pestana.reporte.activa {
+  background: var(--caramelo);
+  border-color: var(--caramelo);
+  color: #ffffff;
+}
+
+/* Resumen de Barra en Vivo */
+.fila-resumen-barra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+  font-family: system-ui, sans-serif;
+}
+
+.ficha-resumen {
+  background: var(--tarjeta-papel);
+  border: 1px solid var(--borde-carta);
+  border-radius: var(--radio);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ficha-resumen span {
+  font-size: 0.8rem;
+  color: var(--tinta-canela);
+}
+
+.ficha-resumen strong {
+  font-size: 1.05rem;
+  color: var(--tinta-espresso);
+}
+
+/* Tarjetas */
+.tarjeta-bistro {
+  background: var(--tarjeta-papel);
+  border: 1px solid var(--borde-carta);
+  border-radius: var(--radio);
+  padding: 24px;
+  box-shadow: var(--sombra-papel);
+  margin-bottom: 22px;
+  opacity: 0;
+  transform-style: preserve-3d;
+  transition: opacity 0.45s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-bistro.visible {
+  opacity: 1;
+}
+
+.tarjeta-bistro:hover {
+  border-color: var(--caramelo);
+}
+
+.tarjeta-bistro h2 {
+  font-size: 1.15rem;
+  color: var(--tinta-espresso);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--pergamino-suave);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.etiqueta-edicion {
+  font-family: system-ui, sans-serif;
+  font-size: 0.74rem;
+  background: var(--caramelo-claro);
+  color: var(--caramelo-oscuro);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* Formularios */
+.grid-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  font-family: system-ui, sans-serif;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tinta-canela);
+}
+
+.campo input,
+.campo select {
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borde-carta);
+  background: var(--crema-fondo);
+  color: var(--tinta-espresso);
+  font-size: 0.92rem;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--caramelo);
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+}
+
+.fila-botones {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: system-ui, sans-serif;
+}
+
+.btn-guardar {
+  min-height: 42px;
+  padding: 9px 20px;
+  border-radius: 10px;
+  border: none;
+  background: var(--caramelo);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-guardar:hover {
+  background: var(--caramelo-oscuro);
+}
+
+.btn-guardar.editar {
+  background: #d97706;
+}
+
+.btn-guardar.cobrar {
+  background: var(--oliva);
+}
+
+.btn-cancelar {
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--borde-carta);
+  background: var(--pergamino-suave);
+  color: var(--tinta-espresso);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mensaje-estado {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.mensaje-estado.exito {
+  background: var(--oliva-claro);
+  border-color: #bef264;
+  color: #263a08;
+}
+
+.mensaje-estado.error {
+  background: var(--granate-claro);
+  border-color: #fca5a5;
+  color: var(--granate);
+}
+
+/* Tablas */
+.envoltura-tabla {
+  width: 100%;
+  overflow-x: auto;
+  font-family: system-ui, sans-serif;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th,
+td {
+  padding: 11px 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--pergamino-suave);
+  white-space: nowrap;
+}
+
+th {
+  background: var(--pergamino-suave);
+  color: var(--tinta-canela);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+tr:hover td {
+  background: rgba(254, 243, 199, 0.35);
+}
+
+.acciones-fila {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-mini {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid;
+}
+
+.btn-mini.mod {
+  background: var(--caramelo-claro);
+  color: var(--caramelo-oscuro);
+  border-color: #fcd34d;
+}
+
+.btn-mini.del {
+  background: var(--granate-claro);
+  color: var(--granate);
+  border-color: #fca5a5;
+}
+
+.sello-dato {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--pergamino-suave);
+  color: var(--tinta-espresso);
+}
+
+.vacio {
+  padding: 22px;
+  text-align: center;
+  color: var(--tinta-canela);
+  font-family: system-ui, sans-serif;
+}
+
+.tarjetas-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+  font-family: system-ui, sans-serif;
+}
+
+.kpi-etiqueta {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--tinta-canela);
+  font-weight: 700;
+}
+
+.kpi-monto {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--caramelo);
+  margin-top: 4px;
+}
+
+/* Reproductor Café */
+.reproductor-cafe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--pergamino-suave);
+  border: 1px solid var(--borde-carta);
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-family: system-ui, sans-serif;
+}
+
+.btn-sonido-cafe {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--tinta-espresso);
+  color: #fffdf9;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-sonido-cafe.sonando {
+  background: var(--oliva);
+}
+
+.meta-pista-cafe {
+  display: flex;
+  flex-direction: column;
+  max-width: 170px;
+}
+
+.nombre-pista-cafe {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.estado-pista-cafe {
+  font-size: 0.7rem;
+  color: var(--oliva);
+}
+
+.aviso-error-cafe {
+  font-size: 0.7rem;
+  color: var(--granate);
+}
+
+.slider-cafe {
+  width: 65px;
+  accent-color: var(--caramelo);
+}
+
+.btn-subir-mp3 {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--borde-carta);
+  background: var(--tarjeta-papel);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
